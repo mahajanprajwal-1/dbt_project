@@ -4,3 +4,9 @@ models:
     - name: bronze_customer
       config:
         materialized: table
+        schema: bronze
+
+    - name: bronze_sales
+      config:
+        materialized: table
+        schema: silver
