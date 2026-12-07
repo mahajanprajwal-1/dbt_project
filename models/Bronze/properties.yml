@@ -1,12 +1,38 @@
 version: 2
 
 models:
-    - name: bronze_customer
-      config:
-        materialized: table
-        schema: bronze
+  - name: bronze_customer
+    config:
+      materialized: table
+      schema: bronze
 
-    - name: bronze_sales
-      config:
-        materialized: table
-        schema: silver
+  - name: bronze_sales
+    config:
+      materialized: table
+      schema: bronze
+    columns:
+      - name: sales_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: bronze_product
+    config:
+      materialized: table
+      schema: bronze
+    columns:
+      - name: product_sk
+        data_tests:
+          - unique
+          - not_null
+
+  - name: bronze_store
+    config:
+      materialized: table
+      schema: bronze
+    columns:
+      - name: store_name
+        data_tests:
+          - accepted_values:
+              arguments:
+                 values: ['MegaMart Manhattan', 'MegaMart Brooklyn', 'MegaMart Austin', 'MegaMart San Jose', 'MegaMart Toronto']
